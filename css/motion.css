@@ -33,6 +33,10 @@
   .order-dialog[open] { animation: dialog-open .26s cubic-bezier(.22, 1, .36, 1); }
   .form-notice--toast { animation: lift-in .26s ease-out; }
 
+  .scene-beam { transition: opacity .32s ease, background-color .32s ease; }
+  .favorite-button { transition: transform .18s ease, color .18s, background-color .18s; }
+  .favorite-button:active { transform: scale(.9); }
+
   .button,
   .header-order {
     transition: background-color .2s, border-color .2s, color .2s, box-shadow .2s;

@@ -66,10 +66,24 @@ export function SectionHeader({ title, description, action }) {
   );
 }
 
-export function ProductCard({ id, product, onOrder, catalog }) {
+export function FavoriteButton({ id, name, selected, onToggle, detail = false }) {
+  return (
+    <button className={`favorite-button${selected ? ' is-favorite' : ''}${detail ? ' favorite-button--detail' : ''}`}
+      type="button" aria-pressed={selected} aria-label={`${selected ? 'Убрать из избранного' : 'Добавить в избранное'}: ${name}`}
+      onClick={() => onToggle(id)} title={selected ? 'Убрать из избранного' : 'В избранное'}>
+      <span aria-hidden="true">{selected ? '♥' : '♡'}</span>
+      {detail && <span>{selected ? 'В избранном' : 'В избранное'}</span>}
+    </button>
+  );
+}
+
+export function ProductCard({ id, product, onOrder, catalog, isFavorite = false, onToggleFavorite }) {
   return (
     <article className="product-card">
-      <ProductImage id={id} catalog={catalog} />
+      <div className="product-card-media">
+        <ProductImage id={id} catalog={catalog} />
+        <FavoriteButton id={id} name={product.name} selected={isFavorite} onToggle={onToggleFavorite} />
+      </div>
       <div className="product-card-body">
         <p className="product-category">{product.category}</p>
         <h3><a href={`./product.html?id=${id}`}>{product.name}</a></h3>

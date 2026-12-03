@@ -1,5 +1,6 @@
 import React, { useLayoutEffect, useState } from 'react';
-import { Breadcrumbs, ComparisonTable, HeroImage, ProductCard, ProductImage, SectionHeader } from './components.jsx';
+import { Breadcrumbs, ComparisonTable, FavoriteButton, HeroImage, ProductCard, ProductImage, SectionHeader } from './components.jsx';
+import { LightPreview, ScalePreview } from './previews.jsx';
 import { categories, featuredProducts, getProduct, products } from './products.js';
 import { formatPrice } from './product-utils.js';
 import { questions, reviews } from './home-content.js';
@@ -10,7 +11,7 @@ const benefits = [
   ['↔', 'Понятный выбор', 'Сравните мощность, цветовую температуру и настройки яркости.'],
 ];
 
-export function HomePage({ onOrder }) {
+export function HomePage({ onOrder, favorites, onToggleFavorite }) {
   return (
     <>
       <section className="hero">
@@ -28,7 +29,7 @@ export function HomePage({ onOrder }) {
       <section className="section" id="popular" data-reveal>
         <SectionHeader title="Популярные модели" action={<a className="text-link" href="./catalog.html">Весь каталог <span aria-hidden="true">→</span></a>} />
         <div className="product-grid">
-          {featuredProducts.map((id) => <ProductCard key={id} id={id} product={products[id]} onOrder={onOrder} />)}
+          {featuredProducts.map((id) => <ProductCard key={id} id={id} product={products[id]} onOrder={onOrder} isFavorite={favorites.includes(id)} onToggleFavorite={onToggleFavorite} />)}
         </div>
       </section>
 
@@ -88,9 +89,11 @@ export function HomePage({ onOrder }) {
 
 const defaultFilters = { category: '', minimum: 0, maximum: Infinity };
 
-export function CatalogPage({ onOrder }) {
+export function CatalogPage({ onOrder, favorites, onToggleFavorite }) {
   const [filters, setFilters] = useState(defaultFilters);
-  const results = Object.entries(products).filter(([, product]) => (
+  const [onlyFavorites, setOnlyFavorites] = useState(() => new URLSearchParams(window.location.search).get('favorites') === '1');
+  const results = Object.entries(products).filter(([id, product]) => (
+    (!onlyFavorites || favorites.includes(id)) &&
     (!filters.category || product.category === filters.category) &&
     product.price >= filters.minimum && product.price <= filters.maximum
   ));
@@ -113,7 +116,7 @@ export function CatalogPage({ onOrder }) {
       <Breadcrumbs current="Каталог" />
       <div className="page-heading">
         <h1>Каталог ламп</h1>
-        <p>Подберите модель по назначению и цене.</p>
+        <p>Подберите модель по назначению и цене. Сохраните понравившиеся лампы в избранное.</p>
       </div>
       <div className="catalog-layout">
         <aside className="filter-panel">
@@ -144,20 +147,26 @@ export function CatalogPage({ onOrder }) {
           </form>
         </aside>
         <section className="catalog-results">
-          <h2>Все модели</h2>
+          <div className="catalog-toolbar">
+            <h2>{onlyFavorites ? 'Избранное' : 'Все модели'}</h2>
+            <button type="button" className={`favorite-filter${onlyFavorites ? ' is-active' : ''}`}
+              aria-pressed={onlyFavorites} onClick={() => setOnlyFavorites((value) => !value)}>
+              {onlyFavorites ? '♥' : '♡'} Только избранное ({favorites.length})
+            </button>
+          </div>
           <p className="count" role="status">Найдено товаров: {results.length}</p>
           {results.length > 0 ? (
             <div className="product-grid">
-              {results.map(([id, product]) => <ProductCard key={id} id={id} product={product} onOrder={onOrder} catalog />)}
+              {results.map(([id, product]) => <ProductCard key={id} id={id} product={product} onOrder={onOrder} catalog isFavorite={favorites.includes(id)} onToggleFavorite={onToggleFavorite} />)}
             </div>
-          ) : <p className="empty">Попробуйте изменить диапазон цен или сбросить фильтры.</p>}
+          ) : <p className="empty">{onlyFavorites && favorites.length === 0 ? 'Пока ничего не сохранено. Нажмите на сердечко у понравившейся лампы.' : 'Нет моделей с такими параметрами. Измените фильтры или отключите показ избранного.'}</p>}
         </section>
       </div>
     </>
   );
 }
 
-export function ProductPage({ onOrder }) {
+export function ProductPage({ onOrder, favorites, recent, onToggleFavorite }) {
   const id = new URLSearchParams(window.location.search).get('id') || 'flex';
   const product = getProduct(id);
   useLayoutEffect(() => {
@@ -204,8 +213,16 @@ export function ProductPage({ onOrder }) {
           </ul>
           <div className="detail-actions">
             <button className="button" type="button" onClick={() => onOrder(product)}>Оставить заявку</button>
+            <FavoriteButton id={id} name={product.name} selected={favorites.includes(id)} onToggle={onToggleFavorite} detail />
             <a className="text-link" href="./index.html#comparison">Сравнить модели <span aria-hidden="true">→</span></a>
           </div>
+        </div>
+      </section>
+      <section className="section preview-section" data-reveal>
+        <SectionHeader title="Представьте лампу на своём столе" description="Посмотрите габариты и попробуйте доступные режимы света." />
+        <div className="preview-grid">
+          <ScalePreview id={id} product={product} />
+          <LightPreview key={id} product={product} />
         </div>
       </section>
       <section className="section" data-reveal>
@@ -220,6 +237,17 @@ export function ProductPage({ onOrder }) {
         <div><h2>Комплектация</h2><p>Настольная лампа, сетевой адаптер, инструкция и гарантийный талон.</p></div>
         <div><h2>Уход</h2><p>Ставьте лампу на ровную поверхность. Перед очисткой отключите питание и протрите корпус мягкой сухой тканью.</p></div>
       </section>
+      {recent.filter((item) => item !== id).length > 0 && (
+        <section className="section" data-reveal>
+          <SectionHeader title="Недавно смотрели" description="Модели, которые вы открывали в этом браузере." />
+          <div className="product-grid">
+            {recent.filter((item) => item !== id).slice(0, 3).map((item) => (
+              <ProductCard key={item} id={item} product={products[item]} onOrder={onOrder}
+                isFavorite={favorites.includes(item)} onToggleFavorite={onToggleFavorite} />
+            ))}
+          </div>
+        </section>
+      )}
     </>
   );
 }
