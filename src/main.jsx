@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { CatalogPage, ContactsPage, HomePage, ProductPage } from './pages.jsx';
+import { CatalogPage, ContactsPage, HomePage, PrivacyPage, ProductPage, TermsPage } from './pages.jsx';
 import { OrderDialog, OrderPage } from './order.jsx';
 import { CartPage, AccountPage } from './shop-pages.jsx';
 import '../css/style.css';
@@ -10,7 +10,7 @@ import './product-summary.js';
 import { getProduct } from './products.js';
 import { cartCount, readShopMemory, saveShopMemory } from './shop-memory.js';
 
-const pages = { home: HomePage, catalog: CatalogPage, product: ProductPage, order: OrderPage, contacts: ContactsPage, cart: CartPage, account: AccountPage };
+const pages = { home: HomePage, catalog: CatalogPage, product: ProductPage, order: OrderPage, contacts: ContactsPage, cart: CartPage, account: AccountPage, terms: TermsPage, privacy: PrivacyPage };
 const pageName = window.location.pathname.split('/').pop().replace(/\.html$/, '');
 const currentPage = Object.hasOwn(pages, pageName) ? pageName : 'home';
 const Page = pages[currentPage];
@@ -25,8 +25,8 @@ const navigation = [
   ['order', './order.html', 'Заявка'],
 ];
 
-function Brand() {
-  return <a className="brand" href="./index.html"><span className="brand-mark" aria-hidden="true">✦</span> LUMEN</a>;
+function Brand({ footer = false }) {
+  return <a className={`brand${footer ? ' footer-logo' : ''}`} href="./index.html"><span className="brand-mark" aria-hidden="true">{footer ? '↗' : '✦'}</span> LUMEN</a>;
 }
 
 function HeaderIcon({ type }) {
@@ -58,30 +58,48 @@ function Header({ favoriteCount, itemCount, vision, onToggleVision }) {
   );
 }
 
-function Footer() {
+function Footer({ onConsult }) {
   return (
     <footer className="site-footer">
       <div className="shell footer-inner">
         <div className="footer-brand">
-          <Brand />
-          <p>© 2026 LUMEN. Все права защищены.</p>
+          <Brand footer />
+          <p>Настольные лампы для работы, чтения и уютного света дома. Подберите модель под своё пространство и задачи.</p>
         </div>
-        <nav className="footer-nav" aria-label="Ссылки в подвале">
+        <nav className="footer-column footer-nav" aria-label="Навигация в подвале">
+          <h2>Навигация</h2>
+          <a href="./index.html">Главная</a>
           <a href="./catalog.html">Каталог</a>
+          <a href="./index.html#popular">Популярные товары</a>
           <a href="./index.html#comparison">Сравнение</a>
-          <a href="./index.html#about">О LUMEN</a>
+          <a href="./contacts.html">Контакты</a>
         </nav>
-        <div className="footer-contact">
-          <h2>Связаться с нами</h2>
+        <div className="footer-column footer-contact">
+          <h2>Связаться</h2>
           <address>
-            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" /><circle cx="12" cy="9" r="2.5" /></svg>Самовывоз: Москва, ул. Лесная, д. 7</span>
             <a href="tel:+74951234567"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2 2c1.2 2.4 2.6 3.8 5 5l2-2 5 2v4c0 1.1-.9 2-2 2C10.7 21 3 13.3 3 5c0-1.1.9-2 2-2Z" /></svg>+7 (495) 123-45-67</a>
-            <span className="footer-hours"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>Ежедневно, 10:00–20:00 (МСК)</span>
             <a href="mailto:hello@lumen-shop.ru"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></svg>hello@lumen-shop.ru</a>
+            <span className="footer-hours"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>Ежедневно, 10:00–20:00 (МСК)</span>
           </address>
-          <a className="footer-cta" href="./order.html">Оставить заявку</a>
+          <div className="footer-socials" aria-label="Мы в социальных сетях">
+            <a href="https://vk.com/" target="_blank" rel="noreferrer">VK</a>
+            <a href="https://t.me/" target="_blank" rel="noreferrer">Telegram</a>
+            <a href="https://youtube.com/" target="_blank" rel="noreferrer">YouTube</a>
+          </div>
+        </div>
+        <div className="footer-column footer-pickup">
+          <h2>Самовывоз</h2>
+          <address><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" /><circle cx="12" cy="9" r="2.5" /></svg>Москва, ул. Лесная, д. 7</span></address>
+          <a className="footer-cta" href="./order.html">Оформить заказ</a>
         </div>
       </div>
+      <div className="shell footer-bottom">
+        <p>© 2026 LUMEN. Все права защищены.</p>
+        <nav aria-label="Юридическая информация"><a href="./terms.html">Пользовательское соглашение</a><a href="./privacy.html">Политика конфиденциальности</a></nav>
+      </div>
+      <button className="footer-chat" type="button" onClick={onConsult} aria-label="Открыть форму консультации" title="Нужна помощь? Напишите нам">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-5.3a7.5 7.5 0 1 1 17-4.2Z"/><path d="M8 11h8M8 14h5"/></svg>
+      </button>
     </footer>
   );
 }
@@ -192,7 +210,7 @@ function App() {
           cart={memory.cart} profile={memory.profile} onAddToCart={addToCart} onSetQuantity={setQuantity}
           onSaveProfile={(profile) => updateMemory((previous) => ({ ...previous, profile }))} />
       </main>
-      <Footer />
+      <Footer onConsult={() => openOrder(null)} />
       <p className={message ? 'form-notice form-notice--toast' : 'sr-only'} role="status">{message}</p>
       {request && (
         <OrderDialog
