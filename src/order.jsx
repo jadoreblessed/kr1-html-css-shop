@@ -2,6 +2,8 @@ import React, { useId, useLayoutEffect, useRef, useState } from 'react';
 import { Breadcrumbs } from './components.jsx';
 import { getProduct } from './products.js';
 import { formatPrice } from './product-utils.js';
+import { cartCount, cartTotal } from './shop-memory.js';
+import { products } from './products.js';
 
 function localDate() {
   const now = new Date();
@@ -20,12 +22,15 @@ function validateInput(event) {
   }
 }
 
-function OrderForm({ product, onSuccess, onCancel }) {
+function OrderForm({ product, cart, profile, onSuccess, onCancel }) {
   const phoneId = useId();
   const phoneHintId = useId();
 
   function submit(event) {
     event.preventDefault();
+    validateInput({ target: event.currentTarget.elements.name });
+    validateInput({ target: event.currentTarget.elements.phone });
+    if (!event.currentTarget.reportValidity()) return;
     event.currentTarget.reset();
     onSuccess();
   }
@@ -33,17 +38,22 @@ function OrderForm({ product, onSuccess, onCancel }) {
   return (
     <form className="order-form" onSubmit={submit} onInput={validateInput}>
       {product && <p className="form-wide selected-product">{product.name} · {formatPrice(product.price)}</p>}
-      <label>Имя *<input name="name" autoComplete="name" required minLength={2} /></label>
-      <label>Email *<input type="email" name="email" autoComplete="email" required /></label>
+      {cart && <div className="form-wide selected-product">
+        <strong>Товары из корзины</strong>
+        <ul>{Object.entries(cart).map(([id, quantity]) => <li key={id}>{products[id].name} × {quantity} — {formatPrice(products[id].price * quantity)}</li>)}</ul>
+        <strong>Итого за {cartCount(cart)} шт.: {formatPrice(cartTotal(cart))}</strong>
+      </div>}
+      <label>Имя *<input name="name" autoComplete="name" required minLength={2} defaultValue={profile?.name || ''} /></label>
+      <label>Email *<input type="email" name="email" autoComplete="email" required defaultValue={profile?.email || ''} /></label>
       <div className="form-field">
         <label htmlFor={phoneId}>Телефон *</label>
-        <input id={phoneId} type="tel" name="phone" autoComplete="tel" placeholder="+7 (900) 000-00-00" aria-describedby={phoneHintId} required />
+        <input id={phoneId} type="tel" name="phone" autoComplete="tel" placeholder="+7 (900) 000-00-00" aria-describedby={phoneHintId} defaultValue={profile?.phone || ''} required />
         <small id={phoneHintId}>11 цифр, начиная с +7 или 8.</small>
       </div>
       <label>Дата связи<input type="date" name="date" min={localDate()} /></label>
       <label>
         Тема заявки *
-        <select name="topic" defaultValue={product ? 'product' : 'consultation'} required>
+        <select name="topic" defaultValue={product || cart ? 'product' : 'consultation'} required>
           <option value="">Выберите тему</option>
           <option value="product">Заказ товара</option>
           <option value="consultation">Консультация</option>
@@ -64,7 +74,7 @@ function OrderForm({ product, onSuccess, onCancel }) {
   );
 }
 
-export function OrderDialog({ product, onClose, onSuccess }) {
+export function OrderDialog({ product, profile, onClose, onSuccess }) {
   const dialog = useRef(null);
   const titleId = useId();
 
@@ -91,7 +101,7 @@ export function OrderDialog({ product, onClose, onSuccess }) {
   return (
     <dialog className="order-dialog" ref={dialog} aria-labelledby={titleId} onClose={onClose} onClick={dismissBackdrop}>
       <h2 id={titleId}>Оформление заявки</h2>
-      <OrderForm product={product} onCancel={close} onSuccess={() => {
+      <OrderForm product={product} profile={profile} onCancel={close} onSuccess={() => {
         close();
         onSuccess();
       }} />
@@ -99,23 +109,25 @@ export function OrderDialog({ product, onClose, onSuccess }) {
   );
 }
 
-export function OrderPage() {
+export function OrderPage({ cart, profile }) {
   const id = new URLSearchParams(window.location.search).get('id');
   const product = getProduct(id);
+  const isCart = new URLSearchParams(window.location.search).get('cart') === '1';
   const [submitted, setSubmitted] = useState(false);
   return (
     <>
       <Breadcrumbs current="Заявка" />
       <div className="page-heading">
         <h1>Оставить заявку</h1>
-        <p>Заполните форму для выбора лампы или консультации.</p>
+        <p>{isCart ? 'Проверьте выбранные модели и оставьте контактные данные.' : 'Заполните форму для выбора лампы или консультации.'}</p>
       </div>
+      {isCart && cartCount(cart) === 0 ? <div className="shop-empty"><h2>Корзина пуста</h2><p>Добавьте лампу перед оформлением заявки.</p><a className="button" href="./catalog.html">Смотреть каталог</a></div> :
       <div className="order-panel" onInput={() => setSubmitted(false)}>
-        <OrderForm product={product} onSuccess={() => setSubmitted(true)} />
+        <OrderForm product={isCart ? null : product} cart={isCart ? cart : null} profile={profile} onSuccess={() => setSubmitted(true)} />
         <p className={submitted ? 'form-notice' : 'sr-only'} role="status">
           {submitted ? 'Заявка проверена. Данные не отправлялись.' : ''}
         </p>
-      </div>
+      </div>}
     </>
   );
 }

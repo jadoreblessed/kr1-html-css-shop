@@ -77,7 +77,7 @@ export function FavoriteButton({ id, name, selected, onToggle, detail = false })
   );
 }
 
-export function ProductCard({ id, product, onOrder, catalog, isFavorite = false, onToggleFavorite }) {
+export function ProductCard({ id, product, onOrder, catalog, isFavorite = false, onToggleFavorite, onAddToCart }) {
   return (
     <article className="product-card">
       <div className="product-card-media">
@@ -90,7 +90,7 @@ export function ProductCard({ id, product, onOrder, catalog, isFavorite = false,
         <p className="product-specs">{product.temperature} · {product.power} · {product.brightness}</p>
         <div className="product-card-action">
           <strong className="price">{formatPrice(product.price)}</strong>
-          <button className="button button-outline" type="button" onClick={() => onOrder(product)}>Заказать<span className="sr-only"> {product.name}</span></button>
+          <button className="button button-outline" type="button" onClick={() => onAddToCart(id)}>В корзину<span className="sr-only">: {product.name}</span></button>
         </div>
       </div>
     </article>

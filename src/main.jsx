@@ -2,14 +2,15 @@ import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { CatalogPage, ContactsPage, HomePage, ProductPage } from './pages.jsx';
 import { OrderDialog, OrderPage } from './order.jsx';
+import { CartPage, AccountPage } from './shop-pages.jsx';
 import '../css/style.css';
 import '../css/responsive.css';
 import '../css/motion.css';
 import './product-demo.js';
 import { getProduct } from './products.js';
-import { readShopMemory, saveShopMemory } from './shop-memory.js';
+import { cartCount, readShopMemory, saveShopMemory } from './shop-memory.js';
 
-const pages = { home: HomePage, catalog: CatalogPage, product: ProductPage, order: OrderPage, contacts: ContactsPage };
+const pages = { home: HomePage, catalog: CatalogPage, product: ProductPage, order: OrderPage, contacts: ContactsPage, cart: CartPage, account: AccountPage };
 const pageName = window.location.pathname.split('/').pop().replace(/\.html$/, '');
 const currentPage = Object.hasOwn(pages, pageName) ? pageName : 'home';
 const Page = pages[currentPage];
@@ -20,25 +21,37 @@ const navigation = [
   ['reviews', './index.html#reviews', 'Отзывы'],
   ['faq', './index.html#faq', 'Вопросы'],
   ['contacts', './contacts.html', 'Контакты'],
+  ['favorites', './catalog.html?favorites=1', 'Избранное'],
+  ['order', './order.html', 'Заявка'],
 ];
 
 function Brand() {
   return <a className="brand" href="./index.html"><span className="brand-mark" aria-hidden="true">✦</span> LUMEN</a>;
 }
 
-function Header({ favoriteCount }) {
+function HeaderIcon({ type }) {
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {type === 'cart' && <><path d="M4 5h2l2 11h10l2-8H7" /><circle cx="9" cy="20" r="1" /><circle cx="18" cy="20" r="1" /></>}
+    {type === 'account' && <><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3-7 8-7s8 3 8 7" /></>}
+    {type === 'zoom' && <><circle cx="10.8" cy="10.8" r="6.4" /><path d="m16 16 5 5M8 11h6M11 8v6" /></>}
+  </svg>;
+}
+
+function Header({ favoriteCount, itemCount, vision, onToggleVision }) {
   return (
     <header className="site-header">
       <div className="shell header-inner">
         <Brand />
         <nav className="site-nav" aria-label="Основное меню">
           {navigation.map(([key, url, label]) => (
-            <a key={key} href={url} aria-current={key === currentPage ? 'page' : undefined}>{label}</a>
+            <a key={key} href={url} aria-current={key === currentPage ? 'page' : undefined}>{label}{key === 'favorites' && favoriteCount > 0 ? ` (${favoriteCount})` : ''}</a>
           ))}
         </nav>
         <div className="header-actions">
-          <a className="header-favorites" href="./catalog.html?favorites=1" aria-label={`Избранное, товаров: ${favoriteCount}`}>♡ <span>Избранное</span>{favoriteCount > 0 && <small>{favoriteCount}</small>}</a>
-          <a className="header-order" href="./order.html" aria-current={currentPage === 'order' ? 'page' : undefined}>Заявка <span aria-hidden="true">→</span></a>
+          <a className="header-icon" href="./cart.html" aria-current={currentPage === 'cart' ? 'page' : undefined} aria-label={`Корзина, товаров: ${itemCount}`} title="Корзина"><HeaderIcon type="cart" />{itemCount > 0 && <small>{itemCount}</small>}</a>
+          <a className="header-icon" href="./account.html" aria-current={currentPage === 'account' ? 'page' : undefined} aria-label="Личный кабинет" title="Личный кабинет"><HeaderIcon type="account" /></a>
+          <button type="button" className="header-icon vision-toggle" onClick={onToggleVision} aria-pressed={vision}
+            aria-label={vision ? 'Выключить увеличенный режим' : 'Включить увеличенный режим для слабовидящих'} title="Увеличить текст и элементы"><HeaderIcon type="zoom" /></button>
         </div>
       </div>
     </header>
@@ -63,6 +76,18 @@ function App() {
   const [message, setMessage] = useState('');
   const [memory, setMemory] = useState(readShopMemory);
 
+  useLayoutEffect(() => {
+    document.documentElement.dataset.vision = memory.vision ? 'large' : 'normal';
+  }, [memory.vision]);
+
+  function updateMemory(change) {
+    setMemory((previous) => {
+      const next = change(previous);
+      saveShopMemory(next);
+      return next;
+    });
+  }
+
   useEffect(() => {
     function syncMemory(event) {
       if (event.key === 'lumen-shop-v1' || event.key === null) setMemory(readShopMemory());
@@ -84,14 +109,27 @@ function App() {
   }, []);
 
   function toggleFavorite(id) {
-    setMemory((previous) => {
+    updateMemory((previous) => {
       const favorites = previous.favorites.includes(id)
         ? previous.favorites.filter((item) => item !== id)
         : [...previous.favorites, id];
-      const next = { ...previous, favorites };
-      saveShopMemory(next);
-      return next;
+      return { ...previous, favorites };
     });
+  }
+
+  function setQuantity(id, quantity) {
+    updateMemory((previous) => {
+      const cart = { ...previous.cart };
+      const nextQuantity = Math.max(0, Math.min(99, quantity));
+      if (nextQuantity) cart[id] = nextQuantity;
+      else delete cart[id];
+      return { ...previous, cart };
+    });
+  }
+
+  function addToCart(id) {
+    updateMemory((previous) => ({ ...previous, cart: { ...previous.cart, [id]: Math.min(99, (previous.cart[id] || 0) + 1) } }));
+    setMessage('Товар добавлен в корзину.');
   }
 
   useLayoutEffect(() => {
@@ -132,15 +170,19 @@ function App() {
   return (
     <>
       <a className="skip-link" href="#main">Перейти к содержимому</a>
-      <Header favoriteCount={memory.favorites.length} />
+      <Header favoriteCount={memory.favorites.length} itemCount={cartCount(memory.cart)} vision={memory.vision}
+        onToggleVision={() => updateMemory((previous) => ({ ...previous, vision: !previous.vision }))} />
       <main className="shell" id="main" tabIndex={-1}>
-        <Page onOrder={openOrder} favorites={memory.favorites} recent={memory.recent} onToggleFavorite={toggleFavorite} />
+        <Page onOrder={openOrder} favorites={memory.favorites} recent={memory.recent} onToggleFavorite={toggleFavorite}
+          cart={memory.cart} profile={memory.profile} onAddToCart={addToCart} onSetQuantity={setQuantity}
+          onSaveProfile={(profile) => updateMemory((previous) => ({ ...previous, profile }))} />
       </main>
       <Footer />
       <p className={message ? 'form-notice form-notice--toast' : 'sr-only'} role="status">{message}</p>
       {request && (
         <OrderDialog
           product={request.product}
+          profile={memory.profile}
           onClose={() => setRequest(null)}
           onSuccess={() => setMessage('Заявка проверена. Данные не отправлялись.')}
         />

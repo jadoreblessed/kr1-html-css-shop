@@ -11,7 +11,7 @@ const benefits = [
   ['↔', 'Понятный выбор', 'Сравните мощность, цветовую температуру и настройки яркости.'],
 ];
 
-export function HomePage({ onOrder, favorites, onToggleFavorite }) {
+export function HomePage({ onOrder, favorites, onToggleFavorite, onAddToCart }) {
   return (
     <>
       <section className="hero">
@@ -29,7 +29,7 @@ export function HomePage({ onOrder, favorites, onToggleFavorite }) {
       <section className="section" id="popular" data-reveal>
         <SectionHeader title="Популярные модели" action={<a className="text-link" href="./catalog.html">Весь каталог <span aria-hidden="true">→</span></a>} />
         <div className="product-grid">
-          {featuredProducts.map((id) => <ProductCard key={id} id={id} product={products[id]} onOrder={onOrder} isFavorite={favorites.includes(id)} onToggleFavorite={onToggleFavorite} />)}
+          {featuredProducts.map((id) => <ProductCard key={id} id={id} product={products[id]} onOrder={onOrder} isFavorite={favorites.includes(id)} onToggleFavorite={onToggleFavorite} onAddToCart={onAddToCart} />)}
         </div>
       </section>
 
@@ -89,7 +89,7 @@ export function HomePage({ onOrder, favorites, onToggleFavorite }) {
 
 const defaultFilters = { category: '', minimum: 0, maximum: Infinity };
 
-export function CatalogPage({ onOrder, favorites, onToggleFavorite }) {
+export function CatalogPage({ onOrder, favorites, onToggleFavorite, onAddToCart }) {
   const [filters, setFilters] = useState(defaultFilters);
   const [onlyFavorites, setOnlyFavorites] = useState(() => new URLSearchParams(window.location.search).get('favorites') === '1');
   const results = Object.entries(products).filter(([id, product]) => (
@@ -157,7 +157,7 @@ export function CatalogPage({ onOrder, favorites, onToggleFavorite }) {
           <p className="count" role="status">Найдено товаров: {results.length}</p>
           {results.length > 0 ? (
             <div className="product-grid">
-              {results.map(([id, product]) => <ProductCard key={id} id={id} product={product} onOrder={onOrder} catalog isFavorite={favorites.includes(id)} onToggleFavorite={onToggleFavorite} />)}
+              {results.map(([id, product]) => <ProductCard key={id} id={id} product={product} onOrder={onOrder} catalog isFavorite={favorites.includes(id)} onToggleFavorite={onToggleFavorite} onAddToCart={onAddToCart} />)}
             </div>
           ) : <p className="empty">{onlyFavorites && favorites.length === 0 ? 'Пока ничего не сохранено. Нажмите на сердечко у понравившейся лампы.' : 'Нет моделей с такими параметрами. Измените фильтры или отключите показ избранного.'}</p>}
         </section>
@@ -166,7 +166,7 @@ export function CatalogPage({ onOrder, favorites, onToggleFavorite }) {
   );
 }
 
-export function ProductPage({ onOrder, favorites, recent, onToggleFavorite }) {
+export function ProductPage({ onOrder, favorites, recent, onToggleFavorite, onAddToCart }) {
   const id = new URLSearchParams(window.location.search).get('id') || 'flex';
   const product = getProduct(id);
   useLayoutEffect(() => {
@@ -212,7 +212,8 @@ export function ProductPage({ onOrder, favorites, recent, onToggleFavorite }) {
             <li>Гарантия: {product.warranty}</li>
           </ul>
           <div className="detail-actions">
-            <button className="button" type="button" onClick={() => onOrder(product)}>Оставить заявку</button>
+            <button className="button" type="button" onClick={() => onAddToCart(id)}>Добавить в корзину</button>
+            <button className="button button-outline" type="button" onClick={() => onOrder(product)}>Оставить заявку</button>
             <FavoriteButton id={id} name={product.name} selected={favorites.includes(id)} onToggle={onToggleFavorite} detail />
             <a className="text-link" href="./index.html#comparison">Сравнить модели <span aria-hidden="true">→</span></a>
           </div>
@@ -243,7 +244,7 @@ export function ProductPage({ onOrder, favorites, recent, onToggleFavorite }) {
           <div className="product-grid">
             {recent.filter((item) => item !== id).slice(0, 3).map((item) => (
               <ProductCard key={item} id={item} product={products[item]} onOrder={onOrder}
-                isFavorite={favorites.includes(item)} onToggleFavorite={onToggleFavorite} />
+                isFavorite={favorites.includes(item)} onToggleFavorite={onToggleFavorite} onAddToCart={onAddToCart} />
             ))}
           </div>
         </section>

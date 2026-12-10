@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 
-const pages = ['index', 'catalog', 'product', 'order', 'contacts'];
+const pages = ['index', 'catalog', 'product', 'order', 'contacts', 'cart', 'account'];
 
 export default defineConfig({
   root: fileURLToPath(new URL('./src/', import.meta.url)),

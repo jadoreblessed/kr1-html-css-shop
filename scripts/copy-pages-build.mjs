@@ -9,6 +9,6 @@ for (const directory of ['assets/', 'images/']) {
   cpSync(new URL(directory, source), destination, { recursive: true });
 }
 
-for (const file of ['index.html', 'catalog.html', 'product.html', 'order.html', 'contacts.html', 'sitemap.xml']) {
+for (const file of ['index.html', 'catalog.html', 'product.html', 'order.html', 'contacts.html', 'cart.html', 'account.html', 'sitemap.xml']) {
   cpSync(new URL(file, source), new URL(file, project));
 }
