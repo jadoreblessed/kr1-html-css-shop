@@ -353,6 +353,7 @@ main:focus { outline-offset: -4px; }
 .contact-grid { font-style: normal; }
 .contact-grid h2, .supplementary h2 { font-size: 1.51rem; margin-bottom: 10px; }
 .contact-grid a { overflow-wrap: anywhere; }
+.contact-grid p + p { margin-top: 8px; color: var(--muted); font-size: .88rem; }
 .contact-panel { display: flex; flex-wrap: wrap; gap: 16px 24px; justify-content: space-between; align-items: center; padding: clamp(22px, 5vw, 48px); border: 1px solid #465c4b; border-radius: var(--radius); background: radial-gradient(ellipse at 80% 0, #304232, transparent 76%), var(--surface); }
 .contact-panel p { margin-top: 10px; color: var(--muted); }
 
@@ -426,7 +427,20 @@ main:focus { outline-offset: -4px; }
 .account-side a span { color: var(--ink); }
 .account-side > p { margin-bottom: 0; font-size: .9rem; }
 
-.site-footer { border-top: 1px solid var(--line); background: #0e100d; }
-.footer-inner { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 22px; padding-block: 21px; }
-.footer-inner p { color: var(--muted); font-size: .85rem; }
-.footer-inner > a:not(.brand) { min-height: 44px; display: inline-flex; align-items: center; gap: 5px; font-size: .88rem; }
+.site-footer { border-top: 1px solid #334a3d; background: #15291f; }
+.footer-inner { display: grid; gap: 38px; padding-block: clamp(42px, 5vw, 66px); }
+.footer-brand .brand { color: #fff; font-size: 1.35rem; }
+.footer-brand p { margin-top: 22px; color: #abb9b0; font-size: .92rem; }
+.footer-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 24px; }
+.footer-nav a, .footer-contact address a { color: #f3f5f0; text-decoration: none; }
+.footer-nav a { display: inline-flex; min-height: 44px; align-items: center; font-size: 1.02rem; }
+.footer-nav a:hover, .footer-contact address a:hover { color: var(--accent-hover); text-decoration: underline; }
+.footer-contact { min-width: 0; width: min(100%, 340px); }
+.footer-contact h2 { font-family: inherit; font-size: 1.09rem; font-weight: 680; letter-spacing: 0; }
+.footer-contact address { display: grid; gap: 5px; margin-top: 12px; font-style: normal; }
+.footer-contact address a, .footer-contact address span { display: flex; min-height: 34px; align-items: center; gap: 12px; overflow-wrap: anywhere; font-size: 1rem; }
+.footer-contact address span { color: #b7c5ba; }
+.footer-contact svg { flex: 0 0 22px; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.footer-cta { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; margin-top: 16px; padding: 8px 17px; border-radius: 11px; background: #f6f7f4; color: #11251a; font-weight: 650; text-decoration: none; }
+.footer-cta:hover { color: #11251a; background: #d3e6d6; }
+.footer-disclaimer { margin-top: 12px; color: #aab9ae; font-size: .78rem; }

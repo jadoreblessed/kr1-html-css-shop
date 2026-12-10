@@ -62,10 +62,25 @@ function Footer() {
   return (
     <footer className="site-footer">
       <div className="shell footer-inner">
-        <Brand />
-        <p>© 2026 LUMEN · Настольные лампы</p>
-        <a href="./contacts.html">Контакты</a>
-        <a href="#root">Наверх <span aria-hidden="true">↑</span></a>
+        <div className="footer-brand">
+          <Brand />
+          <p>© 2026 LUMEN. Все права защищены.</p>
+        </div>
+        <nav className="footer-nav" aria-label="Ссылки в подвале">
+          <a href="./catalog.html">Каталог</a>
+          <a href="./index.html#comparison">Сравнение</a>
+          <a href="./index.html#about">О LUMEN</a>
+        </nav>
+        <div className="footer-contact">
+          <h2>Связаться с нами</h2>
+          <address>
+            <a href="tel:+79000000000"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2 2c1.2 2.4 2.6 3.8 5 5l2-2 5 2v4c0 1.1-.9 2-2 2C10.7 21 3 13.3 3 5c0-1.1.9-2 2-2Z" /></svg>+7 (900) 000-00-00</a>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" /><circle cx="12" cy="9" r="2.5" /></svg>Самовывоз: Москва, ул. Примерная, д. 10 (демо)</span>
+            <a href="mailto:info@example.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></svg>info@example.com</a>
+          </address>
+          <a className="footer-cta" href="./order.html">Оставить заявку</a>
+          <p className="footer-disclaimer">Контакты и адрес вымышлены для демонстрации.</p>
+        </div>
       </div>
     </footer>
   );

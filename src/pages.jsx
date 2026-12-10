@@ -33,7 +33,7 @@ export function HomePage({ onOrder, favorites, onToggleFavorite, onAddToCart }) 
         </div>
       </section>
 
-      <section className="section benefits-section" data-reveal>
+      <section className="section benefits-section" id="about" data-reveal>
         <SectionHeader title="Почему LUMEN" />
         <ul className="benefits">
           {benefits.map(([symbol, title, description]) => (
@@ -264,7 +264,7 @@ export function ContactsPage({ onOrder }) {
       <address className="contact-grid">
         <div><h2>Телефон</h2><a href="tel:+79000000000">+7 (900) 000-00-00</a></div>
         <div><h2>Почта</h2><a href="mailto:info@example.com">info@example.com</a></div>
-        <div><h2>Город</h2><p>Москва · онлайн-каталог</p></div>
+        <div><h2>Самовывоз</h2><p>Москва, ул. Примерная, д. 10</p><p>Вымышленный адрес для демонстрации сайта.</p></div>
       </address>
       <section className="section contact-panel" id="feedback" data-reveal>
         <div><h2>Нужна консультация?</h2><p>Укажите, какая модель вас интересует.</p></div>
