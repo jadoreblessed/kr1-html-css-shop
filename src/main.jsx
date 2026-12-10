@@ -18,11 +18,9 @@ const Page = pages[currentPage];
 const navigation = [
   ['home', './index.html', 'Главная'],
   ['catalog', './catalog.html', 'Каталог'],
-  ['reviews', './index.html#reviews', 'Отзывы'],
-  ['faq', './index.html#faq', 'Вопросы'],
+  ['about', './index.html#about', 'О нас'],
   ['contacts', './contacts.html', 'Контакты'],
   ['favorites', './catalog.html?favorites=1', 'Избранное'],
-  ['order', './order.html', 'Заявка'],
 ];
 
 function Brand({ footer = false }) {
@@ -78,8 +76,8 @@ function Footer({ onConsult }) {
           <h2>Связаться</h2>
           <address>
             <a href="tel:+74951234567"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2 2c1.2 2.4 2.6 3.8 5 5l2-2 5 2v4c0 1.1-.9 2-2 2C10.7 21 3 13.3 3 5c0-1.1.9-2 2-2Z" /></svg>+7 (495) 123-45-67</a>
-            <a href="mailto:hello@lumen-shop.ru"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></svg>hello@lumen-shop.ru</a>
             <span className="footer-hours"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>Ежедневно, 10:00–20:00 (МСК)</span>
+            <a href="mailto:hello@lumen-shop.ru"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></svg>hello@lumen-shop.ru</a>
           </address>
           <div className="footer-socials" aria-label="Мы в социальных сетях">
             <a href="https://vk.com/" target="_blank" rel="noreferrer">VK</a>
