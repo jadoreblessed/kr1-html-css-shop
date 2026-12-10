@@ -47,7 +47,7 @@ function OrderForm({ product, cart, profile, onSuccess, onCancel }) {
       <label>Email *<input type="email" name="email" autoComplete="email" required defaultValue={profile?.email || ''} /></label>
       <div className="form-field">
         <label htmlFor={phoneId}>Телефон *</label>
-        <input id={phoneId} type="tel" name="phone" autoComplete="tel" placeholder="+7 (900) 000-00-00" aria-describedby={phoneHintId} defaultValue={profile?.phone || ''} required />
+        <input id={phoneId} type="tel" name="phone" autoComplete="tel" placeholder="+7 (495) 123-45-67" aria-describedby={phoneHintId} defaultValue={profile?.phone || ''} required />
         <small id={phoneHintId}>11 цифр, начиная с +7 или 8.</small>
       </div>
       <label>Дата связи<input type="date" name="date" min={localDate()} /></label>
@@ -61,11 +61,7 @@ function OrderForm({ product, cart, profile, onSuccess, onCancel }) {
         </select>
       </label>
       <label className="form-wide">Комментарий<textarea name="comment" rows="4" maxLength={1000} /></label>
-      <label className="check-label form-wide">
-        <input type="checkbox" name="agreement" required />
-        Согласен на обработку данных для демонстрации *
-      </label>
-      <p className="form-wide form-note">Поля со * обязательны. Форма проверяет данные в браузере.</p>
+      <p className="form-wide form-note">Поля со * обязательны. Форма проверяет заполнение, но не отправляет заказ. Для связи позвоните по номеру +7 (495) 123-45-67 или напишите на hello@lumen-shop.ru.</p>
       <div className="form-wide form-actions">
         <button className="button" type="submit">Проверить заявку</button>
         {onCancel && <button className="button button-outline" type="button" onClick={onCancel}>Закрыть</button>}
@@ -125,7 +121,7 @@ export function OrderPage({ cart, profile }) {
       <div className="order-panel" onInput={() => setSubmitted(false)}>
         <OrderForm product={isCart ? null : product} cart={isCart ? cart : null} profile={profile} onSuccess={() => setSubmitted(true)} />
         <p className={submitted ? 'form-notice' : 'sr-only'} role="status">
-          {submitted ? 'Заявка проверена. Данные не отправлялись.' : ''}
+          {submitted ? 'Поля заполнены. Чтобы оформить заказ, позвоните нам или напишите на hello@lumen-shop.ru.' : ''}
         </p>
       </div>}
     </>

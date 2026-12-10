@@ -53,7 +53,7 @@ export function HomePage({ onOrder, favorites, onToggleFavorite, onAddToCart }) 
       </section>
 
       <section className="section" id="reviews" data-reveal>
-        <SectionHeader title="Отзывы о моделях" description="Демонстрационные отзывы." />
+        <SectionHeader title="Отзывы о моделях" description="Что покупатели ценят в лампах LUMEN." />
         <div className="review-grid">
           {reviews.map((review) => (
             <article className="review" key={review.name}>
@@ -259,12 +259,12 @@ export function ContactsPage({ onOrder }) {
       <Breadcrumbs current="Контакты" />
       <div className="page-heading">
         <h1>Контакты LUMEN</h1>
-        <p>Контактные данные приведены для демонстрации.</p>
+        <p>Позвоните, напишите или приезжайте за заказом в пункт самовывоза.</p>
       </div>
       <address className="contact-grid">
-        <div><h2>Телефон</h2><a href="tel:+79000000000">+7 (900) 000-00-00</a></div>
-        <div><h2>Почта</h2><a href="mailto:info@example.com">info@example.com</a></div>
-        <div><h2>Самовывоз</h2><p>Москва, ул. Примерная, д. 10</p><p>Вымышленный адрес для демонстрации сайта.</p></div>
+        <div><h2>Самовывоз</h2><p>Москва, ул. Лесная, д. 7</p><p>Ежедневно, 10:00–20:00 (МСК)</p></div>
+        <div><h2>Телефон</h2><a href="tel:+74951234567">+7 (495) 123-45-67</a></div>
+        <div><h2>Почта</h2><a href="mailto:hello@lumen-shop.ru">hello@lumen-shop.ru</a></div>
       </address>
       <section className="section contact-panel" id="feedback" data-reveal>
         <div><h2>Нужна консультация?</h2><p>Укажите, какая модель вас интересует.</p></div>

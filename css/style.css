@@ -443,4 +443,3 @@ main:focus { outline-offset: -4px; }
 .footer-contact svg { flex: 0 0 22px; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
 .footer-cta { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; margin-top: 16px; padding: 8px 17px; border-radius: 11px; background: #f6f7f4; color: #11251a; font-weight: 650; text-decoration: none; }
 .footer-cta:hover { color: #11251a; background: #d3e6d6; }
-.footer-disclaimer { margin-top: 12px; color: #aab9ae; font-size: .78rem; }

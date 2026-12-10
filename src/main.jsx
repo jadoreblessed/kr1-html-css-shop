@@ -6,7 +6,7 @@ import { CartPage, AccountPage } from './shop-pages.jsx';
 import '../css/style.css';
 import '../css/responsive.css';
 import '../css/motion.css';
-import './product-demo.js';
+import './product-summary.js';
 import { getProduct } from './products.js';
 import { cartCount, readShopMemory, saveShopMemory } from './shop-memory.js';
 
@@ -74,12 +74,12 @@ function Footer() {
         <div className="footer-contact">
           <h2>Связаться с нами</h2>
           <address>
-            <a href="tel:+79000000000"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2 2c1.2 2.4 2.6 3.8 5 5l2-2 5 2v4c0 1.1-.9 2-2 2C10.7 21 3 13.3 3 5c0-1.1.9-2 2-2Z" /></svg>+7 (900) 000-00-00</a>
-            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" /><circle cx="12" cy="9" r="2.5" /></svg>Самовывоз: Москва, ул. Примерная, д. 10 (демо)</span>
-            <a href="mailto:info@example.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></svg>info@example.com</a>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" /><circle cx="12" cy="9" r="2.5" /></svg>Самовывоз: Москва, ул. Лесная, д. 7</span>
+            <a href="tel:+74951234567"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2 2c1.2 2.4 2.6 3.8 5 5l2-2 5 2v4c0 1.1-.9 2-2 2C10.7 21 3 13.3 3 5c0-1.1.9-2 2-2Z" /></svg>+7 (495) 123-45-67</a>
+            <span className="footer-hours"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>Ежедневно, 10:00–20:00 (МСК)</span>
+            <a href="mailto:hello@lumen-shop.ru"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></svg>hello@lumen-shop.ru</a>
           </address>
           <a className="footer-cta" href="./order.html">Оставить заявку</a>
-          <p className="footer-disclaimer">Контакты и адрес вымышлены для демонстрации.</p>
         </div>
       </div>
     </footer>
@@ -199,7 +199,7 @@ function App() {
           product={request.product}
           profile={memory.profile}
           onClose={() => setRequest(null)}
-          onSuccess={() => setMessage('Заявка проверена. Данные не отправлялись.')}
+          onSuccess={() => setMessage('Поля заполнены. Чтобы оформить заказ, позвоните нам или напишите на hello@lumen-shop.ru.')}
         />
       )}
     </>

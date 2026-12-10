@@ -39,7 +39,7 @@ export function CartPage({ cart, onSetQuantity }) {
             <h2>Итого</h2>
             <p><span>Товаров</span><strong>{cartCount(cart)}</strong></p>
             <p><span>Стоимость товаров</span><strong>{formatPrice(cartTotal(cart))}</strong></p>
-            <p className="cart-note">Доставка рассчитывается отдельно. Оформление заявки демонстрационное: данные никуда не отправляются.</p>
+            <p className="cart-note">Доставка рассчитывается отдельно. Для оформления заказа позвоните нам или напишите на hello@lumen-shop.ru.</p>
             <a className="button" href="./order.html?cart=1">Перейти к заявке</a>
           </aside>
         </div>
