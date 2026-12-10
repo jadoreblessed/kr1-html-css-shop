@@ -87,6 +87,35 @@ export function HomePage({ onOrder, favorites, onToggleFavorite, onAddToCart }) 
   );
 }
 
+export function AboutPage() {
+  return (
+    <>
+      <Breadcrumbs current="О нас" />
+      <section className="page-heading">
+        <h1>О LUMEN</h1>
+        <p>Подбираем настольный свет, который помогает сосредоточиться на работе, спокойно читать и чувствовать себя комфортно дома.</p>
+      </section>
+      <section className="section benefits-section" data-reveal>
+        <SectionHeader title="Свет для повседневных задач" description="В каталоге собраны модели с разной яркостью, температурой света и регулировками." />
+        <ul className="benefits">
+          {benefits.map(([symbol, title, description]) => (
+            <li key={title}>
+              <span aria-hidden="true" className="benefit-mark">{symbol}</span>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="section supplementary" data-reveal>
+        <div><h2>Выбирайте спокойно</h2><p>Сравните характеристики моделей, добавьте понравившиеся в избранное и вернитесь к ним в удобное время.</p></div>
+        <div><h2>Нужна помощь?</h2><p>Позвоните нам, напишите на почту или оставьте заявку на консультацию.</p><a className="text-link" href="./contacts.html">Контакты LUMEN <span aria-hidden="true">→</span></a></div>
+      </section>
+      <div className="hero-actions"><a className="button" href="./catalog.html">Перейти в каталог <span aria-hidden="true">→</span></a></div>
+    </>
+  );
+}
+
 const defaultFilters = { category: '', minimum: 0, maximum: Infinity };
 
 export function CatalogPage({ onOrder, favorites, onToggleFavorite, onAddToCart }) {
@@ -162,6 +191,35 @@ export function CatalogPage({ onOrder, favorites, onToggleFavorite, onAddToCart 
           ) : <p className="empty">{onlyFavorites && favorites.length === 0 ? 'Пока ничего не сохранено. Нажмите на сердечко у понравившейся лампы.' : 'Нет моделей с такими параметрами. Измените фильтры или отключите показ избранного.'}</p>}
         </section>
       </div>
+    </>
+  );
+}
+
+export function FavoritesPage({ onOrder, favorites, onToggleFavorite, onAddToCart }) {
+  const savedProducts = favorites.filter((id) => products[id]).map((id) => [id, products[id]]);
+
+  return (
+    <>
+      <Breadcrumbs current="Избранное" />
+      <div className="page-heading">
+        <h1>Избранное</h1>
+        <p>Сохранённые модели — всё, что вы отметили сердечком.</p>
+      </div>
+      {savedProducts.length ? (
+        <section className="section" aria-label="Сохранённые товары">
+          <p className="count" role="status">Сохранено товаров: {savedProducts.length}</p>
+          <div className="product-grid">
+            {savedProducts.map(([id, product]) => <ProductCard key={id} id={id} product={product} onOrder={onOrder}
+              isFavorite onToggleFavorite={onToggleFavorite} onAddToCart={onAddToCart} />)}
+          </div>
+        </section>
+      ) : (
+        <section className="shop-empty">
+          <h2>Здесь пока пусто</h2>
+          <p>Добавьте понравившуюся лампу в избранное — нажмите на сердечко в каталоге или карточке товара.</p>
+          <a className="button" href="./catalog.html">Открыть каталог</a>
+        </section>
+      )}
     </>
   );
 }

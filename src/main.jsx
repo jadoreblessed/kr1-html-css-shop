@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { CatalogPage, ContactsPage, HomePage, PrivacyPage, ProductPage, TermsPage } from './pages.jsx';
+import { AboutPage, CatalogPage, ContactsPage, FavoritesPage, HomePage, PrivacyPage, ProductPage, TermsPage } from './pages.jsx';
 import { OrderDialog, OrderPage } from './order.jsx';
 import { CartPage, AccountPage } from './shop-pages.jsx';
 import '../css/style.css';
@@ -10,7 +10,7 @@ import './product-summary.js';
 import { getProduct } from './products.js';
 import { cartCount, readShopMemory, saveShopMemory } from './shop-memory.js';
 
-const pages = { home: HomePage, catalog: CatalogPage, product: ProductPage, order: OrderPage, contacts: ContactsPage, cart: CartPage, account: AccountPage, terms: TermsPage, privacy: PrivacyPage };
+const pages = { home: HomePage, catalog: CatalogPage, product: ProductPage, order: OrderPage, contacts: ContactsPage, cart: CartPage, account: AccountPage, terms: TermsPage, privacy: PrivacyPage, about: AboutPage, favorites: FavoritesPage };
 const pageName = window.location.pathname.split('/').pop().replace(/\.html$/, '');
 const currentPage = Object.hasOwn(pages, pageName) ? pageName : 'home';
 const Page = pages[currentPage];
@@ -18,9 +18,9 @@ const Page = pages[currentPage];
 const navigation = [
   ['home', './index.html', 'Главная'],
   ['catalog', './catalog.html', 'Каталог'],
-  ['about', './index.html#about', 'О нас'],
+  ['about', './about.html', 'О нас'],
   ['contacts', './contacts.html', 'Контакты'],
-  ['favorites', './catalog.html?favorites=1', 'Избранное'],
+  ['favorites', './favorites.html', 'Избранное'],
 ];
 
 function Brand({ footer = false }) {
